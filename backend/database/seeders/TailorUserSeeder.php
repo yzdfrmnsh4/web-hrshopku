@@ -9,12 +9,14 @@ class TailorUserSeeder extends Seeder
 {
     public function run()
     {
-        User::create([
-            'name' => 'Penjahit',
-            'email' => 'tailor@hrshopku.test',
-            'password' => Hash::make('password'),
-            'is_admin' => false,
-            'role' => 'tailor',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'tailor@hrshopku.test'],
+            [
+                'name' => 'Penjahit',
+                'password' => Hash::make('password'),
+                'is_admin' => false,
+                'role' => 'tailor',
+            ]
+        );
     }
 }

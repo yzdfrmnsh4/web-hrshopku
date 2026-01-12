@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 
 function TailorLogin() {
   const navigate = useNavigate();
@@ -17,7 +17,7 @@ function TailorLogin() {
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:8000/api/auth/login', formData);
+      const response = await api.post('/auth/login', formData);
       
       const { user, token } = response.data;
 
