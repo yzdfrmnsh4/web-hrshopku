@@ -1,0 +1,23 @@
+{
+    "name": "hrshopku/backend",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "laravel/framework": "^9.0",
+        "fruitcake/laravel-cors": "^2.0",
+        "laravel/sanctum": "^2.15",
+        "guzzlehttp/guzzle": "7.9",
+        "intervention/image": "^3.11"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "scripts": {
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ]
+    }
+}
